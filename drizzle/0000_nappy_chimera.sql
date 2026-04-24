@@ -1,0 +1,14 @@
+CREATE TYPE "public"."user_role" AS ENUM('user', 'admin');--> statement-breakpoint
+CREATE TABLE "users" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"email" varchar(255) NOT NULL,
+	"name" varchar(255) NOT NULL,
+	"password" text NOT NULL,
+	"phone" varchar(20) NOT NULL,
+	"city" varchar(255) NOT NULL,
+	"state" varchar(255) NOT NULL,
+	"country" varchar(255) NOT NULL,
+	"role" "user_role" DEFAULT 'user',
+	"created_at" timestamp DEFAULT now() NOT NULL,
+	"updated_at" timestamp DEFAULT now() NOT NULL
+);
